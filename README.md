@@ -15,6 +15,6 @@ Abra index.html em um navegador moderno. Sem dependências de build ou chaves. F
 
 Limitações: não há multiplayer, backend, autenticação ou integrações Spotify/Last.fm nesta versão. Os personagens e eventos são demonstrativos. Arte vetorial isométrica original, inspirada nas referências de design fornecidas pelo autor. Licença MIT.
 
-## SoundID — perfil musical
+## SoundID — perfil musical independente
 
-A aba SoundID inclui rankings de artistas, faixas e álbuns em seis períodos, dados fictícios identificados para demonstração e exportação local de cards PNG 1080×1350 em três temas. Para dados reais, conecte Spotify Scrobbling na página de aplicativos do Last.fm e informe o nome de usuário público e uma API key válida (não a senha nem o shared secret). A consulta usa os métodos user.getTopArtists, user.getTopTracks e user.getTopAlbums diretamente do navegador. A chave fica em memória, sem persistência. Não há OAuth direto com Spotify nem transferência de métricas para XP, HC ou mecânicas de jogo. A consulta real depende das permissões e disponibilidade do Last.fm.
+Rankings de artistas, faixas e álbuns em seis períodos, cards PNG e importação local dos arquivos JSON de histórico pessoal do Spotify. Dados demonstrativos disponíveis imediatamente. A importação suporta formatos básico e ampliado, calcula sessões com pelo menos 30 segundos, elimina duplicatas e não guarda IP, localização ou outros campos pessoais. Histórico importado fica em memória; álbuns dependem dos campos do histórico ampliado. Não depende de Last.fm. Não há OAuth direto com Spotify nem sincronização automática; integração futura sujeita aos termos e autorização aplicáveis. Os dados musicais não geram XP ou HC.
