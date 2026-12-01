@@ -15,12 +15,12 @@ const districts=[
 const defaultState={done:[],decor:[],notes:[],theme:"uva"};
 let state=structuredClone(defaultState);try{let s=JSON.parse(localStorage.getItem("soundcity-play-v2"));if(s&&Array.isArray(s.done)&&Array.isArray(s.decor)&&Array.isArray(s.notes))state={...state,...s}}catch{}
 const save=()=>{try{localStorage.setItem("soundcity-play-v2",JSON.stringify(state))}catch{}};
-let scene="city",p={x:480,y:310,dir:1},keys=new Set(),path=[],dialog=null,active=false,last=0,tick=0,near=null,toastTimer=0;
+let scene="city",p={x:480,y:318,dir:1},keys=new Set(),path=[],dialog=null,active=false,last=0,tick=0,near=null,toastTimer=0;
 const entrance=d=>({x:d.x+d.w/2,y:d.side==="bottom"?d.y+d.h+27:d.y-27});
 function solid(x,y){
 if(x<20||y<25||x>W-20||y>H-18)return true;
 if(scene==="room")return x<155||x>805||y<100||y>485||[[200,125,130,76],[620,120,140,76],[212,340,130,80]].some(([a,b,w,h])=>x>a-11&&x<a+w+11&&y>b-11&&y<b+h+11);
-return districts.some(d=>x>d.x-12&&x<d.x+d.w+12&&y>d.y-12&&y<d.y+d.h+12)||Math.hypot(x-480,y-267)<32;
+return districts.some(d=>x>d.x-12&&x<d.x+d.w+12&&y>d.y-12&&y<d.y+d.h+12)||Math.hypot(x-480,y-275)<32;
 }
 function move(dx,dy){if(dx&&!solid(p.x+dx,p.y))p.x+=dx;if(dy&&!solid(p.x,p.y+dy))p.y+=dy;if(dx)p.dir=dx>0?1:-1}
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
@@ -42,7 +42,7 @@ let a=entrance(d);if(d.side==="bottom"){rect(x+w/2-19,y+h-37,38,37,"#30283d");re
 rect(a.x-23,a.y-5,46,10,"#8b809a");if(state.done.includes(d.id))label("✓",x+w-18,y+26,"#d4fa9a",20);label(d.sub,x+w/2,d.side==="bottom"?y+h+51:y+h+23,"#c9c1db",13)}
 function drawCity(){rect(0,0,W,H,"#243648");for(let y=0;y<H;y+=24)for(let x=0;x<W;x+=24){if((x/24*7+y/24*11)%5===0)rect(x+4,y+4,3,3,"#38505c");if((x/24+y/24)%2===0)rect(x,y,24,24,"#ffffff03")}
 rect(0,247,W,78,"#3d4059");rect(0,247,W,4,"#a398b2");rect(0,321,W,4,"#a398b2");for(let x=0;x<W;x+=56)rect(x+8,285,28,3,"#827994");for(let d of districts){let a=entrance(d);rect(a.x-27,Math.min(a.y,283),54,Math.abs(a.y-283),"#54506a");building(d)}
-circle(480,267,31,"#1c283a");circle(480,267,25,"#8aa7ac");circle(480,267,18,"#346c84");circle(480,267,5+Math.sin(tick*3)*2,"#d6f2d9");
+circle(480,275,31,"#1c283a");circle(480,275,25,"#8aa7ac");circle(480,275,18,"#346c84");circle(480,275,5+Math.sin(tick*3)*2,"#d6f2d9");
 for(let x of [24,310,645,936])for(let y of [82,460])tree(x,y);for(let x of [45,318,645,915])lamp(x,326);bench(390,347);bench(526,347);label("PRAÇA DO SOM",480,316,"#e0d5ea",12);
 }
 function drawRoom(){rect(0,0,W,H,"#181e2c");let theme=state.theme==="manga"?["#a46d50","#d4ad83"]:state.theme==="mar"?["#406b77","#7ba8af"]:["#655486","#a78dbb"];rect(148,92,664,402,"#151928");rect(155,100,650,385,theme[1]);rect(155,100,650,100,theme[0]);for(let x=155;x<805;x+=36)rect(x,200,2,285,"#00000012");rect(200,125,130,76,"#3c3455");rect(209,132,112,36,"#dac8ea");rect(209,168,112,24,"#a18dc6");rect(620,120,140,76,"#65505a");rect(628,127,124,59,"#d3b28b");circle(659,155,23,"#25243a");circle(659,155,7,"#dbf49b");rect(700,138,36,35,"#51435b");rect(212,340,130,80,"#5b4a6c");rect(220,348,114,65,"#9c7da7");rect(405,240,150,140,"#f3d4a8");rect(412,247,136,126,"#736c9b");label("MEU QUARTO",480,82,"#efe7f9",20);rect(454,474,52,11,"#c9f477");label("SAÍDA",480,516,"#c9f477",14);for(let [i,id] of state.decor.entries()){let d=districts.find(a=>a.id===id);if(!d)continue;let x=355+i*85;rect(x,113,65,75,"#342b49");rect(x+4,117,57,67,d.color);icon(d,x+32,147);label("★",x+32,176,"#fff5d8",16)}}
